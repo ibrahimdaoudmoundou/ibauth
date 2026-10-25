@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { backupFileName, createBackup, isEncryptedBackup, readBackup, readUriList } from "../lib/backup";
 import { errorText, useT } from "../lib/i18n";
 import { isDeviceLockAvailable } from "../lib/webauthn";
-import { isIos, isStandalone, usePwa } from "../state/pwa";
+import { usePwa } from "../state/pwa";
+import { openInstallPrompt } from "./InstallPrompt";
 import { useVault } from "../state/vault";
 import { IBAuthMark, Signature } from "./Brand";
 import { LangSwitch } from "./LangSwitch";
@@ -63,7 +64,7 @@ const LOCK_DELAYS = [0, 30, 60, 300];
 function Main({ go }: { go: (v: View) => void }) {
   const t = useT();
   const { mode, prf, settings, changeMode, updateSettings } = useVault();
-  const { installEvent, install } = usePwa();
+  const installed = usePwa((s) => s.installed);
   const [deviceOk, setDeviceOk] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
@@ -159,13 +160,9 @@ function Main({ go }: { go: (v: View) => void }) {
         </div>
       </Section>
 
-      {!isStandalone() && (installEvent || isIos()) && (
+      {!installed && (
         <Section title={t.install}>
-          {installEvent ? (
-            <Row icon={Smartphone} title={t.install} onClick={install} />
-          ) : (
-            <Row icon={Smartphone} title={t.install} text={t.installIos} />
-          )}
+          <Row icon={Smartphone} title={t.install} text={t.installIntro} onClick={openInstallPrompt} />
         </Section>
       )}
 

@@ -2,6 +2,7 @@ import { Loader2, RefreshCw } from "lucide-react";
 import { useEffect } from "react";
 import { IBAuthMark, Signature } from "./components/Brand";
 import { Home } from "./components/Home";
+import { InstallPrompt } from "./components/InstallPrompt";
 import { LockScreen } from "./components/LockScreen";
 import { Onboarding } from "./components/Onboarding";
 import { Button, Toaster } from "./components/ui";
@@ -78,6 +79,7 @@ export default function App() {
       {status === "onboarding" && <Onboarding />}
       {status === "locked" && <LockScreen />}
       {status === "unlocked" && <Home />}
+      {status !== "loading" && status !== "unsupported" && <InstallPrompt />}
       <UpdateBanner />
       <Toaster />
     </>

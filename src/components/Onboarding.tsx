@@ -7,6 +7,7 @@ import { useVault, type Mode } from "../state/vault";
 import { IBAuthLogo, Signature } from "./Brand";
 import { Button, ErrorText } from "./ui";
 import { LangSwitch } from "./LangSwitch";
+import { InstallButton } from "./InstallPrompt";
 
 export function Onboarding() {
   const t = useT();
@@ -48,7 +49,8 @@ export function Onboarding() {
 
   return (
     <main className="safe-top safe-bottom bg-grid-dark mx-auto flex min-h-[100dvh] max-w-md flex-col px-5">
-      <div className="flex justify-end pt-3">
+      <div className="flex items-center justify-end gap-2 pt-3">
+        <InstallButton />
         <LangSwitch />
       </div>
       <div className="mt-8">

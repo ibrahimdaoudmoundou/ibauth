@@ -6,6 +6,7 @@ import { AccountCard } from "./AccountCard";
 import { AddFlow } from "./AddFlow";
 import { IBAuthLogo, Signature } from "./Brand";
 import { Settings } from "./Settings";
+import { InstallButton } from "./InstallPrompt";
 import { Button, IconButton } from "./ui";
 
 function useNow() {
@@ -50,7 +51,8 @@ export function Home() {
       <header className="safe-top sticky top-0 z-20 border-b border-white/6 bg-navy-950/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-2xl items-center justify-between px-4">
           <IBAuthLogo />
-          <div className="flex items-center">
+          <div className="flex items-center gap-1">
+            <InstallButton className="mr-1" />
             {mode === "device" && (
               <IconButton label={t.lockNow} onClick={lock}>
                 <Lock className="size-5" />
