@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* Charte IBTech (reprise de ibtech.click) */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@theme {
+  --color-navy-950: #0c1a2c;
+  --color-navy-900: #12253d;
+  --color-navy-800: #1a3150;
+  --color-navy: #1f3a5f;
+  --color-navy-600: #2e5079;
+  --color-navy-300: #9fb4cc;
+  --color-teal: #0e9f8e;
+  --color-teal-600: #0b8577;
+  --color-teal-300: #4fd1c0;
+  --color-teal-50: #e3f6f3;
+  --color-pale: #eaf2f8;
+  --color-line: #d6e2ec;
+  --color-amber: #f5a623;
+  --color-amber-50: #fef4e1;
+  --color-danger: #c2410c;
+  --color-danger-300: #fb923c;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-tile: 0.75rem;
+
+  --animate-sheet-in: sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-scan: scan 2.2s ease-in-out infinite;
+  @keyframes sheet-in {
+    from { transform: translateY(24px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scan {
+    0%, 100% { top: 0; }
+    50% { top: calc(100% - 2px); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    background: var(--color-navy-950);
+  }
+  body {
+    @apply bg-navy-950 font-sans text-white antialiased;
+    font-feature-settings: "cv11", "ss01";
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-teal); color: white; }
+  :focus-visible {
+    outline: 2px solid var(--color-teal-300);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  input, select, textarea { font-size: 16px; } /* évite le zoom iOS */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Grille de points « circuit » des surfaces sombres IBTech */
+  .bg-grid-dark {
+    background-image: radial-gradient(rgb(159 180 204 / 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .safe-top { padding-top: max(env(safe-area-inset-top), 0px); }
+  .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 16px); }
+  .field {
+    @apply h-12 w-full rounded-tile bg-navy-950/60 px-3.5 text-white ring-1 ring-white/12 placeholder:text-navy-300/55 focus:outline-none focus:ring-2 focus:ring-teal-300;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-navy-300; }
+}
